@@ -496,6 +496,7 @@ int dict_remove(exword_t *device, char *root, char *id);
 int dict_decrypt(exword_t *device, char *root, char *id);
 int dict_install(exword_t *device, char *root, char *id);
 int dict_auth(exword_t *device, char *user, char *auth);
+int dict_reset(exword_t*device, char *user);
 
 void dict(struct state *s)
 {

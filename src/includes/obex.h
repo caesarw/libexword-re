@@ -276,7 +276,7 @@ void obex_set_connect_info(obex_t *self, uint8_t ver, uint8_t locale);
 void obex_register_callback(obex_t *self, obex_callback cb, void * userdata);
 obex_object_t * obex_object_new(obex_t *self, uint8_t cmd);
 int obex_object_delete(obex_t *self, obex_object_t *object);
-int obex_object_add_header(obex_t *self, obex_object_t *object,
+int obex_object_addheader(obex_t *self, obex_object_t *object,
 			   uint8_t hi, obex_headerdata_t hv, uint32_t hv_size,
 			   unsigned int flags);
 int obex_object_getnextheader(obex_t *self, obex_object_t *object,

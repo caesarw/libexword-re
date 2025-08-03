@@ -65,19 +65,12 @@ const char * get_data_dir()
 		return NULL;
 	}
 #elif defined(__APPLE__) && defined(__MACH__)
-	int length;
-	FSRef foundRef;
-	OSStatus validPath;
-	OSErr err = FSFindFolder(kUserDomain, kApplicationSupportFolderType, kCreateFolder, &foundRef);
-	if (err != noErr)
-		return NULL;
-	validPath = FSRefMakePath(&foundRef, data_dir, PATH_MAX);
-        if (validPath != noErr)
-		return NULL;
-	length = strlen(data_dir) + strlen("/exword");
-	if (length >= PATH_MAX)
-		return NULL;
-	strcat(data_dir, "/exword");
+    const char *home = getenv("HOME");
+    if (!home)
+        return NULL;
+    int length = snprintf(data_dir, PATH_MAX, "%s/Library/Application Support/exword", home);
+    if (length >= PATH_MAX)
+        return NULL;
 #else
 	int length = 0;
 	const char * xdg_data_home;

@@ -26,8 +26,8 @@
 #ifndef OBEX_H
 #define OBEX_H
 
-#include <libusb-1.0/libusb.h>
 #include <inttypes.h>
+#include <libusb.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -283,5 +283,7 @@ int obex_object_getnextheader(obex_t *self, obex_object_t *object,
 			      uint8_t *hi, obex_headerdata_t *hv, uint32_t *hv_size);
 int obex_object_set_nonhdr_data(obex_object_t *object, const uint8_t *buffer, unsigned int len);
 int obex_request(obex_t *self, obex_object_t *object);
+int obex_object_addheader(obex_t *self, obex_object_t *object, uint8_t hi,
+	obex_headerdata_t hv, uint32_t hv_size, unsigned int flags);
 
 #endif
